@@ -64,7 +64,7 @@ Project 3 repository/
 │   └── README.md
 ├── DATA/
 │   ├── README.md
-│   ├── met_sample_balanced.zip
+│   ├── paintings.zip
 │   └── resnet18_features.csv
 ├── OUTPUT/
 │   ├── confusion_matrix.png
@@ -79,7 +79,7 @@ Project 3 repository/
 
 ### Data Files
 
-Note: The collection notebook exports `met_sample_balanced.zip`. See `DATA/README.md` for where to obtain the archive and for the dataset provenance, data dictionary, and ethical considerations.
+Note: The collection notebook exports `paintings.zip`. See `DATA/README.md` for where to obtain the archive and for the dataset provenance, data dictionary, and ethical considerations.
 
 | File or folder | Contents and role |
 |---|---|
@@ -106,18 +106,17 @@ The test accuracies, majority-century baselines, and cross-validation scores are
 
 ### Step 1. Obtain the archived dataset
 
-Follow the instructions in `DATA/README.md` to download `met_sample_balanced.zip`. Use the archived copy for the reported results. A new run against the live Met API may select different paintings.
+Follow the instructions in `DATA/README.md` to download `paintings.zip`. Use the archived copy for the reported results. A new run against the live Met API may select different paintings.
 
 If you want to repeat the collection process, open `SCRIPTS/metpulldata.ipynb` in Colab and run the collection cell. It queries the Met’s European Paintings department and saves public-domain paintings with readable images and date ranges that fall within one century. The notebook saves images to `met_sample/images/` and updates `met_sample/metadata_balanced.csv` as paintings are collected.
 
-If collection stops before the target counts are reached, rerun the collection cell with the saved CSV and images still in the runtime. When the counts reach **67 paintings from the 17th century, 66 from the 18th century, and 67 from the 19th century**, run the export cell to download `met_sample_balanced.zip`.
+If collection stops before the target counts are reached, rerun the collection cell with the saved CSV and images still in the runtime. When the counts reach **67 paintings from the 17th century, 66 from the 18th century, and 67 from the 19th century**, run the export cell to download `paintings.zip`.
 
 ### Step 2. Open the analysis notebook and upload the data
 
 1. Download `SCRIPTS/ds_project_3.ipynb` and open it in [Google Colab](https://colab.research.google.com/).
-2. Rename the downloaded dataset archive to **`paintings.zip`** and upload it using Colab’s **Files** panel.
-3. Run the setup cell. It extracts the archive to `/content/paintings/` and reads `/content/paintings/metadata_balanced.csv`.
-4. Check that the notebook reports **200 paintings**, the expected century counts, and **zero missing images**.
+2. Run the setup cell. It extracts the archive to `/content/paintings/` and reads `/content/paintings/metadata_balanced.csv`.
+3. Check that the notebook reports **200 paintings**, the expected century counts, and **zero missing images**.
 
 ### Step 3. Run the painting-level analysis
 
