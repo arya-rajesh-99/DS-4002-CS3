@@ -22,7 +22,7 @@ The repository follows the course’s adaptation of TIER Protocol 4.0 [3].
 - **`LICENSE.md`** contains the MIT license for the project code.
 
 
-**Current status:** The model exceeded the performance goal on both test splits. Accuracy was **60.0%** on the original painting-level split and **51.2%** when paintings with the same artist label were kept in the same split. Five-fold cross-validation was also used to compare different numbers of ResNet-18 features.
+**Current status:** The model exceeded the performance goal on both test splits. Accuracy was **60.0%** on the painting-level split and **50.0%** when paintings with the same artist label were kept in the same split. These results exceeded their respective baselines by **27.5** and **20.0 percentage points**. Five-fold cross-validation was also used to compare different numbers of ResNet-18 features.
 
 ## Section 1: Software and Platform
 
@@ -126,25 +126,45 @@ If collection stops before the target counts are reached, rerun the collection c
 
 ### Step 4. Run the artist-grouped analysis
 
-1. Run the artist overlap check. The original split should have **14 artist labels** in both sets.
-2. Run the grouped split. The notebook standardizes artist labels and selects the fold closest to holding out 20% of the paintings from each century. Check for **157 training paintings**, **43 test paintings**, and **zero shared artist labels**.
-3. Run the cells that match the existing ResNet-18 features to the new split and fit a fresh logistic regression model. The model should correctly classify **22 of 43 paintings**. The baseline should correctly classify **13 of 43**.
+1. Run the artist overlap check. The original painting-level split should have **12 artist labels** in both the training and test sets.
+2. Run the grouped split. The notebook standardizes artist labels and keeps paintings with the same artist label in the same split. Check for **160 training paintings**, **40 test paintings**, and **zero shared artist labels**.
+3. Run the cells that match the existing ResNet-18 features to the artist-grouped split and fit a new logistic regression model. The model should correctly classify **20 of 40 paintings**, producing **50.0% accuracy**. The majority-class baseline should correctly classify **12 of 40 paintings**, producing **30.0% accuracy**.
 
 ### Step 5. Run cross-validation for feature selection
 
-1. Run **artist-grouped cross-validation** on the 157 training paintings. The notebook compares **32, 64, 128, 256, and all 512 features** using five folds. Feature ranking and model fitting take place inside each training fold. The highest mean validation accuracy was **56.7% with 64 features**, compared with **48.6% with all 512 features**.
-2. Run **ungrouped cross-validation** after the grouped search. This block reuses the same 157 paintings and feature counts with stratified folds that allow an artist’s works to appear across training and validation. The ungrouped run performed best with 128 features at 58.5% mean validation accuracy.
+
+1. Run **artist-grouped cross-validation** on the 160 artist-grouped training paintings. The notebook compares **32, 64, 128, 256, and all 512 features** using five folds. Feature ranking and model fitting occur within each training fold.
+
+   - 32 features: 53.1%
+   - 64 features: 45.4%
+   - 128 features: 47.8%
+   - 256 features: 52.4%
+   - All 512 features: 48.2%
+
+   The highest mean validation accuracy was **53.1% with 32 features**.
+
+2. Run **ungrouped cross-validation** using the same 160 training paintings. This analysis uses stratified folds without keeping artist labels together.
+
+   - 32 features: 54.4%
+   - 64 features: 54.4%
+   - 128 features: 55.0%
+   - 256 features: 54.4%
+   - All 512 features: 52.5%
+
+   The highest mean validation accuracy was **55.0% with 128 features**.
 
 ### Step 6. Save the output and check the results
 
-The confusion matrix is saved to /content/confusion_matrix.png. The final export cell saves test_accuracy_comparison.csv and feature_selection_cv_results.csv to /content/OUTPUT/. Readers should download all three before closing Colab.
+The confusion matrix is saved to `/content/confusion_matrix.png`. The final export cell saves `test_accuracy_comparison.csv`, `feature_selection_cv_results.csv`, and `resnet18_features.csv` to `/content/OUTPUT/`. Download these files before closing the Colab session.
 
-| Test split | Test paintings | Model accuracy | Baseline accuracy | Improvement |
+| **Test split** | **Test paintings** | **Model accuracy** | **Baseline accuracy** | **Improvement** |
 |---|---:|---:|---:|---:|
 | Painting-level | 40 | 60.0% | 32.5% | +27.5 percentage points |
-| Artist-grouped | 43 | 51.2% | 30.2% | +20.9 percentage points |
+| Artist-grouped | 40 | 50.0% | 30.0% | +20.0 percentage points |
 
-Improvements are calculated from unrounded accuracies. Both test results use all 512 features and exceed the 10-percentage-point goal. The 56.7% result for 64 features is the mean across the artist-grouped validation folds.
+Both models exceeded the project goal of performing at least 10 percentage points above the majority-class baseline.
+
+The painting-level model correctly classified eight paintings from each century. Its most frequent error was classifying four 17th-century paintings as 19th-century paintings.
 
 ## Modeling Approach
 
@@ -158,7 +178,7 @@ The baseline predicts the most common training century for every test painting. 
 
 ### Feature selection
 
-Within each cross-validation fold, `SelectKBest` ranks the ResNet-18 features using an ANOVA F-test on the training portion. Logistic regression is then fitted using the selected features. The feature count is chosen based on mean validation accuracy across five folds.
+In artist-grouped cross-validation, logistic regression performed best with **32 ResNet-18 features**, achieving **53.1% mean validation accuracy**. In ungrouped cross-validation, it performed best with **128 features**, achieving **55.0% mean validation accuracy**.
 
 ## Limitations
 
