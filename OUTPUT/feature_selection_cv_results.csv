@@ -1,0 +1,11 @@
+cv_method,resnet_features,mean_validation_accuracy_pct,best_feature_count
+Artist-grouped,32,53.1,True
+Artist-grouped,64,45.4,False
+Artist-grouped,128,47.8,False
+Artist-grouped,256,52.4,False
+Artist-grouped,512,48.2,False
+Ungrouped,32,54.4,False
+Ungrouped,64,54.4,False
+Ungrouped,128,55.0,True
+Ungrouped,256,54.4,False
+Ungrouped,512,52.5,False
