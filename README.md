@@ -10,7 +10,7 @@
 
 Can a computer examine a painting and determine when it was created?
 
-This case study invites second-year data science students to use images from The Metropolitan Museum of Art to classify European paintings as 17th-, 18th-, or 19th-century works [1]. Students will use pretrained ResNet-18 features and logistic regression to investigate whether visual characteristics such as color, texture, composition, and artistic style contain information about a painting’s century [2].
+This case study invites second-year data science students to use images from The Metropolitan Museum of Art to classify European paintings as 17th, 18th, or 19th-century works [1]. Students will use pretrained ResNet-18 features and logistic regression to investigate whether visual characteristics such as color, texture, composition, and artistic style contain information about a painting’s century [2].
 
 Students will also compare a standard painting-level train-test split with a stricter artist-grouped split. This comparison tests whether the model learns broader differences among centuries or partly recognizes artists that appeared in the training data.
 
@@ -168,16 +168,13 @@ If collection stops before the target counts are reached, rerun the collection c
 
 1. Download `SCRIPTS/02_ds_project_3.ipynb`.
 2. Open the notebook in [Google Colab](https://colab.research.google.com/).
-3. Run the setup cell.
-4. Upload or make `paintings.zip` available when prompted.
-5. Extract the archive to `/content/paintings/`.
-6. Read `/content/paintings/metadata_balanced.csv`.
-7. Check that the notebook reports **200 paintings**, the expected century counts, and **zero missing images**.
+3. Upload  `paintings.zip` when prompted from the DATA folder.
+4. Check that the notebook reports 200 paintings, the expected century counts, and no missing images.
 
 ### Step 3: Run the Painting-Level Analysis
 
 1. Run the stratified 80/20 split with `random_state=42`.
-2. Check for **160 training paintings** and **40 test paintings**.
+2. Check for 160 training paintings and 40 test paintings.
 3. Run feature extraction.
 4. Confirm that the notebook converts images to RGB, resizes them to 224 × 224 pixels, normalizes them, and extracts 512 ResNet-18 features per painting.
 5. Check that the feature arrays have shapes `(160, 512)` and `(40, 512)`.
